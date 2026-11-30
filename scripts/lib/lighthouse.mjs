@@ -39,7 +39,13 @@ export async function measureLighthouse(baseURL) {
       const samples = [];
       for (let run = 1; run <= runs; run++) {
         console.log(`  ${pathname} ${run}/${runs}`);
-        const result = await lighthouse(url, { port: chrome.port, formFactor: 'mobile', logLevel: 'error' });
+        // A run that fails to record a trace (NO_NAVSTART etc.) is retried, never skipped.
+        let result;
+        for (let attempt = 1; attempt <= 3; attempt++) {
+          result = await lighthouse(url, { port: chrome.port, formFactor: 'mobile', logLevel: 'error' });
+          if (result?.lhr && !result.lhr.runtimeError) break;
+          console.log(`  retrying (${result?.lhr?.runtimeError?.code ?? 'no result'})`);
+        }
         if (!result?.lhr) throw new Error('Lighthouse returned no result');
         if (result.lhr.runtimeError) throw new Error(result.lhr.runtimeError.message);
         samples.push(readMetrics(result.lhr, pathname));
