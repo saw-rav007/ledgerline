@@ -1,0 +1,203 @@
+{
+  "showcase": "ledgerline",
+  "version": 1,
+  "generatedAt": "2026-11-30T13:28:31.363Z",
+  "commit": "f3636f6",
+  "environment": {
+    "node": "v22.14.0",
+    "os": "Windows_NT 10.0.26300 x64",
+    "cpu": "11th Gen Intel(R) Core(TM) i5-11320H @ 3.20GHz",
+    "note": "local production build (next start) on the dev laptop; Lighthouse 12.6.0 simulated mobile, median of 5 per page, worst page reported; PGlite (embedded Postgres) database; synthetic data"
+  },
+  "tests": {
+    "unit": 315,
+    "e2e": 14,
+    "passed": 329,
+    "failed": 0,
+    "coverageLines": 94.12
+  },
+  "lighthouse": {
+    "runs": 5,
+    "mobile": {
+      "performance": 84,
+      "accessibility": 100,
+      "bestPractices": 96,
+      "seo": 90,
+      "lcpMs": 1807.0470999999998,
+      "cls": 0,
+      "tbtMs": 621.5,
+      "jsKbGz": 139.5
+    }
+  },
+  "security": {
+    "headers": {
+      "content-security-policy": true,
+      "strict-transport-security": true,
+      "x-content-type-options": true,
+      "referrer-policy": true,
+      "permissions-policy": true,
+      "x-frame-options": true,
+      "cross-origin-opener-policy": true
+    },
+    "csp": "default-src 'self'; script-src 'self' 'nonce-<random>' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'",
+    "npmAuditHighCritical": 0,
+    "semgrepFindings": null
+  },
+  "domain": {
+    "autoMatchPrecision": {
+      "value": 1,
+      "unit": "ratio",
+      "method": "Fraction of automatic links present in ground truth, rounded down to four decimal places."
+    },
+    "autoMatchRecall": {
+      "value": 1,
+      "unit": "ratio",
+      "method": "Fraction of ground-truth links made automatically."
+    },
+    "exceptionRecall": {
+      "value": 1,
+      "unit": "ratio",
+      "method": "Fraction of ground-truth exceptions found with the expected type and references."
+    },
+    "unexpectedExceptions": {
+      "value": 0,
+      "unit": "count",
+      "method": "Count of unexplained exceptions listed by the evaluator, which lists up to 50."
+    },
+    "errorType_late_deposit_outside_window": {
+      "value": "5/5",
+      "unit": "cases",
+      "method": "The evaluator found UNMATCHED_REMIT with the expected references."
+    },
+    "errorType_missing_deposit": {
+      "value": "3/3",
+      "unit": "cases",
+      "method": "The evaluator found UNMATCHED_REMIT with the expected references."
+    },
+    "errorType_recoupment": {
+      "value": "6/6",
+      "unit": "cases",
+      "method": "The evaluator found RECOUPMENT with the expected references."
+    },
+    "errorType_reversal": {
+      "value": "51/51",
+      "unit": "cases",
+      "method": "All expected links matched automatically without a related exception."
+    },
+    "errorType_partial_payment": {
+      "value": "102/102",
+      "unit": "cases",
+      "method": "All expected links matched automatically without a related exception."
+    },
+    "errorType_denial": {
+      "value": "153/153",
+      "unit": "cases",
+      "method": "All expected links matched automatically without a related exception."
+    },
+    "errorType_unknown_claim_recoverable": {
+      "value": "10/10",
+      "unit": "cases",
+      "method": "All expected links matched automatically without a related exception."
+    },
+    "errorType_unknown_claim": {
+      "value": "10/10",
+      "unit": "cases",
+      "method": "The evaluator found UNKNOWN_CLAIM with the expected references."
+    },
+    "errorType_ambiguous_deposit": {
+      "value": "3/3",
+      "unit": "cases",
+      "method": "The evaluator found AMBIGUOUS_MATCH with the expected references. No candidate was picked."
+    },
+    "errorType_lump_deposit": {
+      "value": "5/5",
+      "unit": "cases",
+      "method": "All expected links matched automatically without a related exception."
+    },
+    "errorType_late_era": {
+      "value": "6/6",
+      "unit": "cases",
+      "method": "All expected links matched automatically without a related exception."
+    },
+    "errorType_duplicate_bank_line": {
+      "value": "6/6",
+      "unit": "cases",
+      "method": "The evaluator found DUPLICATE_PAYMENT with the expected references."
+    },
+    "errorType_duplicate_era_file": {
+      "value": "2/2",
+      "unit": "cases",
+      "method": "Re-import returned already_imported with identical table counts."
+    },
+    "errorType_split_deposit": {
+      "value": "4/4",
+      "unit": "cases",
+      "method": "All expected links matched automatically without a related exception."
+    },
+    "errorType_amount_mismatch": {
+      "value": "5/5",
+      "unit": "cases",
+      "method": "The evaluator found AMOUNT_MISMATCH with the expected references."
+    },
+    "errorType_orphan_deposit": {
+      "value": "3/3",
+      "unit": "cases",
+      "method": "The evaluator found UNMATCHED_DEPOSIT with the expected references."
+    },
+    "reconcileSeconds": {
+      "value": 10.54,
+      "unit": "s",
+      "method": "fresh in-memory PGlite: full reconcile (match, post ~9k journal entries, exceptions, audit) of the imported 60-day dataset, median of 3 runs on this laptop"
+    },
+    "importReconcileSeconds": {
+      "value": 21.54,
+      "unit": "s",
+      "method": "fresh in-memory PGlite: import all 122 sample files + full reconcile, median of 3 runs on this laptop"
+    },
+    "tamperCasesDetected": {
+      "value": 220,
+      "unit": "cases",
+      "method": "The audit verifier detected 220 of 220 seeded cases across 11 kinds, including edits, deletions, insertions, reordering and suffix rewrites."
+    },
+    "tamperCasesTotal": {
+      "value": 220,
+      "unit": "cases",
+      "method": "Total seeded audit tamper cases, using 20 cases per kind."
+    },
+    "trialBalanceCents": {
+      "value": 0,
+      "unit": "cents",
+      "method": "Total journal debits minus total journal credits after the final reconcile."
+    },
+    "reimportChangedRows": {
+      "value": false,
+      "unit": "boolean",
+      "method": "Compared table counts before and after re-importing every sample file and reconciling again."
+    },
+    "auditChainVerified": {
+      "value": true,
+      "unit": "boolean",
+      "method": "Verified the stored audit chain after import and reconciliation."
+    },
+    "rows": {
+      "value": 9255,
+      "unit": "rows",
+      "method": "Summed 5100 charges, 4041 remittance claims and 114 bank lines."
+    },
+    "journalEntries": {
+      "value": 9261,
+      "unit": "entries",
+      "method": "Counted journal entries on the final accuracy database."
+    },
+    "dashboardP95Ms": {
+      "value": 302.42,
+      "unit": "ms",
+      "method": "30 sequential localhost requests to /dashboard on next start"
+    },
+    "lighthousePages": {
+      "value": "/:87/100, /dashboard:85/100, /exceptions:89/100, /ledger:84/100",
+      "unit": "scores",
+      "method": "Median performance and accessibility scores from five simulated mobile Lighthouse runs per page."
+    }
+  }
+}
