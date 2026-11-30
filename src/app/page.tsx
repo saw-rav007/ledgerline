@@ -31,6 +31,41 @@ export default async function HomePage() {
       <section className="overview" aria-labelledby="overview-title">
         <p className="eyebrow">All data synthetic</p>
         <h1 id="overview-title">Ledgerline</h1>
+        <section className="panel" aria-labelledby="start-here-title">
+          <h2 id="start-here-title">Start here: try it in 60 seconds</h2>
+          <p>
+            Bank deposits arrive in lumps that don’t match what you billed. Insurers send separate notices
+            about what they paid or held back. When you try to line it all up in a spreadsheet, it’s easy to
+            lose track of money you’re owed. All the data in this demo is made up.
+          </p>
+          <ol className="my-3 list-decimal space-y-2 pl-6">
+            <li>
+              <Link href="/imports" prefetch={false}>
+                Import the sample bank file
+              </Link>
+              . Choose “Load sample files” to bring in made-up deposits, bills, and payment notices so
+              Ledgerline can match them up.
+            </li>
+            <li>
+              <Link href="/exceptions" prefetch={false}>
+                See the matches and the flagged exceptions
+              </Link>
+              . Check where payments need a closer look.
+            </li>
+            <li>
+              <Link href="/audit" prefetch={false}>
+                Open the audit trail and check nothing was changed
+              </Link>
+              . Run the check on the page to see whether the log is intact.
+            </li>
+          </ol>
+          <h3 className="font-semibold">What to notice</h3>
+          <ul className="list-disc pl-6">
+            <li>Every flagged item has a reason and a suggested fix.</li>
+            <li>The books always balance.</li>
+            <li>The audit page can verify that entries in the log haven’t been edited.</li>
+          </ul>
+        </section>
         <p className="intro">
           See how bank deposits, payer remittances and billed claims reconcile in a double-entry ledger.
         </p>

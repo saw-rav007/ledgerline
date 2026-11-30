@@ -1,0 +1,15 @@
+# The Next.js proxy and its nonce CSP are untested on Netlify until deployed.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+[functions]
+  node_bundler = "esbuild"
+  external_node_modules = ["@electric-sql/pglite"]
+  included_files = ["fixtures/sample/**", "drizzle/**"]

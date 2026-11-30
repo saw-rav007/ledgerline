@@ -18,3 +18,7 @@
 
 - DONE: proof valid, all targets met on final run (see CASE_STUDY). LCP 2.02s marginally over 2.0 budget.
 - Next: coordinator verify; npm ci check not rerun after final edits.
+
+- Launch prep: added Netlify config, guarded nightly reset, Neon migration and seed commands,
+  and the home-page walkthrough. Hosted deploy, database roles, CSP, and reset timing are
+  untested on real Netlify/Neon. See `RUNBOOK.md` for the deployment checks.

@@ -65,9 +65,16 @@ actions), `src/lib/audit` (chain, verifier, tamper harness), `scripts/seed` (gen
 
 ```bash
 npm ci
-npm run seed        # regenerates fixtures/ (deterministic, seed 20261130); already committed
-npm run dev         # http://localhost:3102 — loads the sample data on first visit (DEMO_MODE=1)
+npm run dev         # http://localhost:3102 — PGlite loads the committed sample data on first visit
 ```
+
+`npm run seed` regenerates the fixture files. For a hosted demo, provision a disposable Neon
+database, run `npm run db:migrate` as the owner, and use `npm run seed:db` with `DATABASE_URL`
+and `DEMO_MODE=1`. Set `DATABASE_URL`, `DEMO_MODE`, and `DEMO_RESET_TOKEN` in Netlify for the
+public demo. See the [runbook](RUNBOOK.md) for role grants and deploy checks (untested on real
+Netlify/Neon).
+
+**The public demo resets nightly and wipes any changes made there.**
 
 Checks:
 
