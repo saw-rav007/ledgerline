@@ -41,15 +41,20 @@ async function main() {
   }
 
   const runs = [];
+  const totals = [];
   let result;
   for (let run = 1; run <= runCount; run++) {
     const db = await createTestDb();
     try {
       const start = performance.now();
-      await loadSampleData(db);
-      const seconds = (performance.now() - start) / 1000;
+      const loaded = await loadSampleData(db);
+      const total = (performance.now() - start) / 1000;
+      const seconds = loaded.reconcile.ms / 1000;
       runs.push(seconds);
-      console.log(`Import + reconcile ${run}/${runCount}: ${seconds.toFixed(2)} s`);
+      totals.push(total);
+      console.log(
+        `Run ${run}/${runCount}: reconcile ${seconds.toFixed(2)} s, import + reconcile ${total.toFixed(2)} s`,
+      );
       if (run === runCount) result = await inspect(db);
     } finally {
       await db.$client.close();
@@ -57,12 +62,15 @@ async function main() {
   }
 
   const reconcileSeconds = median(runs);
+  const importReconcileSeconds = median(totals);
   const tamper = runTamperSuite(20);
   const { report, trialBalanceCents, auditOk, counts, reimportChangedRows } = result;
   const { autoMatch, exceptions, perType } = report;
   const failures = [];
 
-  console.log(`Median import + reconcile: ${reconcileSeconds.toFixed(2)} s`);
+  console.log(
+    `Median reconcile: ${reconcileSeconds.toFixed(2)} s; import + reconcile: ${importReconcileSeconds.toFixed(2)} s`,
+  );
   console.log(`Auto-match precision: ${autoMatch.precision} (${autoMatch.correct}/${autoMatch.predicted})`);
   console.log(`Auto-match recall: ${autoMatch.recall} (${autoMatch.correct}/${autoMatch.truth})`);
   console.log(`Exception recall: ${exceptions.recall} (${exceptions.found}/${exceptions.expected})`);
@@ -80,7 +88,7 @@ async function main() {
     await mkdir(dirname(values.json), { recursive: true });
     await writeFile(
       values.json,
-      `${JSON.stringify({ reconcileSeconds, runs, ...result, tamper }, null, 2)}\n`,
+      `${JSON.stringify({ reconcileSeconds, importReconcileSeconds, runs, ...result, tamper }, null, 2)}\n`,
     );
   }
 

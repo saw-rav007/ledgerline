@@ -9,8 +9,16 @@ function describeExpected({ outcome, exceptionType }) {
 }
 
 export function domainMetrics(accuracy, groundTruth, dashboard, pageScores) {
-  const { report, counts, reconcileSeconds, tamper, trialBalanceCents, reimportChangedRows, auditOk } =
-    accuracy;
+  const {
+    report,
+    counts,
+    reconcileSeconds,
+    importReconcileSeconds,
+    tamper,
+    trialBalanceCents,
+    reimportChangedRows,
+    auditOk,
+  } = accuracy;
   const { autoMatch, exceptions, perType } = report;
   const {
     charges,
@@ -55,7 +63,12 @@ export function domainMetrics(accuracy, groundTruth, dashboard, pageScores) {
     reconcileSeconds: metric(
       round(reconcileSeconds, 2),
       's',
-      'fresh in-memory PGlite: import all 123 sample files + full reconcile, median of 3 runs on this laptop',
+      'fresh in-memory PGlite: full reconcile (match, post ~9k journal entries, exceptions, audit) of the imported 60-day dataset, median of 3 runs on this laptop',
+    ),
+    importReconcileSeconds: metric(
+      round(importReconcileSeconds, 2),
+      's',
+      'fresh in-memory PGlite: import all 122 sample files + full reconcile, median of 3 runs on this laptop',
     ),
     tamperCasesDetected: metric(
       tamper.detected,
