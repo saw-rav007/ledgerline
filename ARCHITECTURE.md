@@ -104,3 +104,21 @@ waterfalls; tables virtualised beyond 200 rows.
 ## Decision log
 
 - 2026-11-30: integer cents end to end; DB-enforced balance and immutability (coordinator).
+- 2026-11-30 (lead, detail refinements within the fixed architecture; no module/data-model/
+  invariant/API/posting-model change):
+  - Production driver is `drizzle-orm/neon-serverless` (WebSocket `Pool`), not `neon-http`:
+    the deferred balance trigger needs interactive transactions, which neon-http lacks.
+  - `audit_events.seq` is a plain `bigint` primary key assigned by the writer under a
+    transaction-scoped advisory lock (gapless), instead of `bigserial` (sequences leave gaps on
+    rollback, which would look like deleted events).
+  - Verifier also accepts an external anchor (head seq + hash). Without one, no hash chain can
+    detect a full suffix rewrite or a dropped tail; tests cover both with and without anchors.
+  - `matches.score` is integer basis points (0..10000) with a `components` jsonb, so scores
+    are exact and explainable. Matches are sticky across runs; exception ids are derived from a
+    stable key (idempotent re-detection).
+  - The DEMO tamper uses a transaction-local GUC honoured only by the audit trigger for UPDATE,
+    set inside a SECURITY DEFINER function; on Neon the app role has no UPDATE/DELETE grants
+    at all (docs/db-roles.sql), so the bypass is unreachable there.
+  - Lists paginate at 100 rows server-side instead of client virtualisation (no table renders
+    > 200 rows; zero client JS for tables).
+  - `remits.trace_no` is UNIQUE: an ERA re-sent inside a different file is a duplicate.
