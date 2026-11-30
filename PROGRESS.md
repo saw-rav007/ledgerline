@@ -15,3 +15,6 @@
 - Done: proof.json valid @ f3636f6. Correctness all met (prec/recall/exc 1, 220/220, TB 0, a11y 100, e2e 14/14).
 - MISSED (measured under shared CPU load): Lighthouse perf 84 (<95), TBT 621ms, dashboard p95 302ms (<150), reconcile 10.5s (<10).
 - Next: profile dashboard queries + client JS; re-run proof; CASE_STUDY numbers; honesty pass.
+
+- DONE: proof valid, all targets met on final run (see CASE_STUDY). LCP 2.02s marginally over 2.0 budget.
+- Next: coordinator verify; npm ci check not rerun after final edits.

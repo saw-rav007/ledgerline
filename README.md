@@ -20,14 +20,14 @@ a tamper-evident audit log. It is measured against a dataset with known injected
 
 ## What is enforced, and where
 
-| Guarantee | Enforced by |
-|---|---|
-| Every journal entry balances; trial balance = 0 | Postgres deferred constraint triggers at COMMIT (raw SQL cannot bypass them) + app check |
-| Ledger and audit log are append-only | `BEFORE UPDATE/DELETE/TRUNCATE` triggers; on Neon also no UPDATE/DELETE grants (`docs/db-roles.sql`) |
-| Re-importing a file changes nothing | file SHA-256 (unique), line SHA-256 (unique), ERA trace (unique), entry idempotency keys |
-| Money is integer cents | `bigint` columns, `src/lib/money.ts`, an ESLint rule banning `parseFloat`/`Number()`/`toFixed` in money paths, and a test backstop |
-| Never auto-pick a tie | matcher raises `AMBIGUOUS_MATCH` with ranked suggestions whenever >1 exact solution exists |
-| Any edit to the audit log is detectable | SHA-256 hash chain, gapless seq; verifier reports first broken seq and kind |
+| Guarantee                                       | Enforced by                                                                                                                        |
+| ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Every journal entry balances; trial balance = 0 | Postgres deferred constraint triggers at COMMIT (raw SQL cannot bypass them) + app check                                           |
+| Ledger and audit log are append-only            | `BEFORE UPDATE/DELETE/TRUNCATE` triggers; on Neon also no UPDATE/DELETE grants (`docs/db-roles.sql`)                               |
+| Re-importing a file changes nothing             | file SHA-256 (unique), line SHA-256 (unique), ERA trace (unique), entry idempotency keys                                           |
+| Money is integer cents                          | `bigint` columns, `src/lib/money.ts`, an ESLint rule banning `parseFloat`/`Number()`/`toFixed` in money paths, and a test backstop |
+| Never auto-pick a tie                           | matcher raises `AMBIGUOUS_MATCH` with ranked suggestions whenever >1 exact solution exists                                         |
+| Any edit to the audit log is detectable         | SHA-256 hash chain, gapless seq; verifier reports first broken seq and kind                                                        |
 
 ## Architecture
 
@@ -81,7 +81,8 @@ node ../_tools/validate-proof.mjs
 ## Proof
 
 `npm run proof` regenerates `proof/proof.json` (committed). Headline numbers from the latest run
-are in [`CASE_STUDY.md`](CASE_STUDY.md); the JSON holds every metric with its unit and how it
+(precision 100%, exception recall 100%, 220/220 tamper cases, Lighthouse mobile 98 / a11y 100) are in
+[`CASE_STUDY.md`](CASE_STUDY.md); the JSON holds every metric with its unit and how it
 was measured. The 835 format is a documented subset (`fixtures/sample/FORMAT.md`), not full X12.
 
 ## Limits (honest)

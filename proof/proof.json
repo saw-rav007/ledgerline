@@ -1,8 +1,8 @@
 {
   "showcase": "ledgerline",
   "version": 1,
-  "generatedAt": "2026-11-30T13:28:31.363Z",
-  "commit": "f3636f6",
+  "generatedAt": "2026-11-30T13:41:07.011Z",
+  "commit": "ef0602b",
   "environment": {
     "node": "v22.14.0",
     "os": "Windows_NT 10.0.26300 x64",
@@ -19,13 +19,13 @@
   "lighthouse": {
     "runs": 5,
     "mobile": {
-      "performance": 84,
+      "performance": 98,
       "accessibility": 100,
       "bestPractices": 96,
       "seo": 90,
-      "lcpMs": 1807.0470999999998,
+      "lcpMs": 2015.4688,
       "cls": 0,
-      "tbtMs": 621.5,
+      "tbtMs": 113,
       "jsKbGz": 139.5
     }
   },
@@ -145,12 +145,12 @@
       "method": "The evaluator found UNMATCHED_DEPOSIT with the expected references."
     },
     "reconcileSeconds": {
-      "value": 10.54,
+      "value": 3.89,
       "unit": "s",
       "method": "fresh in-memory PGlite: full reconcile (match, post ~9k journal entries, exceptions, audit) of the imported 60-day dataset, median of 3 runs on this laptop"
     },
     "importReconcileSeconds": {
-      "value": 21.54,
+      "value": 7.48,
       "unit": "s",
       "method": "fresh in-memory PGlite: import all 122 sample files + full reconcile, median of 3 runs on this laptop"
     },
@@ -190,12 +190,12 @@
       "method": "Counted journal entries on the final accuracy database."
     },
     "dashboardP95Ms": {
-      "value": 302.42,
+      "value": 49.67,
       "unit": "ms",
       "method": "30 sequential localhost requests to /dashboard on next start"
     },
     "lighthousePages": {
-      "value": "/:87/100, /dashboard:85/100, /exceptions:89/100, /ledger:84/100",
+      "value": "/:99/100, /dashboard:99/100, /exceptions:99/100, /ledger:98/100",
       "unit": "scores",
       "method": "Median performance and accessibility scores from five simulated mobile Lighthouse runs per page."
     }
