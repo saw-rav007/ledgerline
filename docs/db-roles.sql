@@ -22,3 +22,6 @@ GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO ledgerline_app;
 
 -- The DEMO tamper function must not exist in production.
 DROP FUNCTION IF EXISTS demo_tamper_audit_event(bigint, jsonb);
+
+-- Same for the nightly demo reset function.
+DROP FUNCTION IF EXISTS demo_reset();
