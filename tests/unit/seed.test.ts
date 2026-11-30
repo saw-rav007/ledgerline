@@ -29,11 +29,10 @@ type SeedOutput = {
   };
 };
 
-// @ts-expect-error The standalone Node config has no TypeScript declaration.
-const { CONFIG } = await import('../../scripts/seed/config.mjs');
-const { generate }: { generate: (config: unknown) => SeedOutput } =
-  // @ts-expect-error The standalone Node generator has no TypeScript declaration.
-  await import('../../scripts/seed/generate.mjs');
+const configModule: unknown = await import('../../scripts/seed/config.mjs');
+const { CONFIG } = configModule as { CONFIG: unknown };
+const generatorModule: unknown = await import('../../scripts/seed/generate.mjs');
+const { generate } = generatorModule as { generate: (config: unknown) => SeedOutput };
 
 function exists<T>(value: T | undefined): T {
   if (value === undefined) throw new Error('Expected a fixture field or referenced row');

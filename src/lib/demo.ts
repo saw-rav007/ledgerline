@@ -10,7 +10,7 @@ import { type Db, rowsOf } from '@/lib/db/types';
 import { type ImportResult, importFile } from '@/lib/ingest/import';
 import { type ReconcileSummary, reconcile } from '@/lib/match/reconcile';
 
-export const SAMPLE_DIR = path.join(process.cwd(), 'fixtures', 'sample');
+export const SAMPLE_DIR = path.join(/*turbopackIgnore: true*/ process.cwd(), 'fixtures', 'sample');
 
 /** Sample files in a fixed order: charges, then bank exports and ERA files by name. */
 export async function sampleFiles(dir = SAMPLE_DIR): Promise<{ filename: string; content: string }[]> {
@@ -21,7 +21,7 @@ export async function sampleFiles(dir = SAMPLE_DIR): Promise<{ filename: string;
   names.sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
   return Promise.all(
     // eslint-disable-next-line security/detect-non-literal-fs-filename -- names come from readdir above
-    names.map(async (filename) => ({ filename, content: await readFile(path.join(dir, filename), 'utf8') })),
+    names.map(async (filename) => ({ filename, content: await readFile(path.join(/*turbopackIgnore: true*/ dir, filename), 'utf8') })),
   );
 }
 
