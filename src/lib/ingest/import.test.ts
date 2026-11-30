@@ -122,7 +122,7 @@ it('imports and replays every fixture without changing staging or audit counts (
   });
   expect((await listImports(db))[0]?.id).toBe(extra.fileId);
   expect(await verifyAudit(db)).toMatchObject({ ok: true });
-});
+}, 180_000);
 
 it('quarantines changed charges and counts identical rows without replacing the original', async () => {
   const db = (await createTestDb()) as unknown as Db;

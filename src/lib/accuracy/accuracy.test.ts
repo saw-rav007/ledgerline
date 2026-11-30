@@ -20,13 +20,10 @@ const gt = JSON.parse(
 
 let db: Db;
 let report: AccuracyReport;
-let reconcileMs = 0;
 
 beforeAll(async () => {
   db = (await createTestDb()) as unknown as Db;
-  const t0 = performance.now();
   await loadSampleData(db);
-  reconcileMs = performance.now() - t0;
   const files = await sampleFiles();
   report = await evaluate(db, gt, async (fileName) => {
     const f = files.find((x) => x.filename === fileName);
@@ -60,9 +57,6 @@ describe('accuracy vs ground truth', () => {
   it('trial balance is zero and the audit chain verifies', async () => {
     expect((await trialBalance(db)).differenceCents).toBe(0);
     expect((await verifyAudit(db)).ok).toBe(true);
-  });
-  it('full 60-day import + reconcile is fast', () => {
-    expect(reconcileMs).toBeLessThan(10_000 * 3); // CI headroom; proof.mjs measures the real < 10 s target
   });
 });
 

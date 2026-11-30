@@ -21,7 +21,10 @@ export async function sampleFiles(dir = SAMPLE_DIR): Promise<{ filename: string;
   names.sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
   return Promise.all(
     // eslint-disable-next-line security/detect-non-literal-fs-filename -- names come from readdir above
-    names.map(async (filename) => ({ filename, content: await readFile(path.join(/*turbopackIgnore: true*/ dir, filename), 'utf8') })),
+    names.map(async (filename) => ({
+      filename,
+      content: await readFile(path.join(/*turbopackIgnore: true*/ dir, filename), 'utf8'),
+    })),
   );
 }
 
