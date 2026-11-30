@@ -19,7 +19,7 @@ export interface AccountDef {
   type: AccountType;
 }
 
-export function chartOfAccounts(payers: { id: string; name: string }[]): AccountDef[] {
+export function chartOfAccounts(payers: readonly { id: string; name: string }[]): AccountDef[] {
   const fixed: AccountDef[] = [
     { code: ACC.bank, name: 'Bank', type: 'asset' },
     { code: ACC.patientAr, name: 'Patient A/R', type: 'asset' },

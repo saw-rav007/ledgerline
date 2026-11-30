@@ -130,10 +130,9 @@ export const isReversal = (statusCode: string) => statusCode === '22';
 export const isDenial = (statusCode: string) => statusCode === '4';
 
 /**
- * Normal adjudication posting. For status 22 use `postReversal` with the prior posting's lines.
+ * Adjudication posting. For status 22 prefer `postReversal` with the prior posting's lines.
  */
 export function postRemitClaim(r: RemitClaimInput): EntrySpec | null {
-  if (isReversal(r.statusCode)) throw new PostingError('use postReversal for status 22');
   const base = {
     idempotencyKey: remitClaimKey(r.trace, r.clpIndex),
     occurredOn: r.paidOn,
@@ -145,7 +144,10 @@ export function postRemitClaim(r: RemitClaimInput): EntrySpec | null {
       [ACC.clearing(r.payerId), ACC.suspense, r.paidCents],
     ]);
   }
-  return build({ ...base, kind: 'remit_claim', sourceRef: r.chargeClaimId }, remitClaimMoves(r));
+  // Status 22 without a prior posting on file: its amounts are the negatives of the original,
+  // so the generic moves mirror it. With the prior posting available, use postReversal.
+  const kind = isReversal(r.statusCode) ? 'remit_reversal' : 'remit_claim';
+  return build({ ...base, kind, sourceRef: r.chargeClaimId }, remitClaimMoves(r));
 }
 
 export function remitClaimMoves(
