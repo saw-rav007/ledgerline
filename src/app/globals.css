@@ -1,0 +1,61 @@
+@import 'tailwindcss';
+
+body {
+  margin: 0;
+  background: #fff;
+  color: #17232c;
+  font-family: system-ui, sans-serif;
+}
+
+.concept-banner {
+  padding: 0.75rem 1.5rem;
+  background: #e9f2f7;
+}
+
+nav {
+  border-bottom: 1px solid #bdcbd5;
+  padding: 1rem 1.5rem;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+nav a,
+.skip-link {
+  color: #094875;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 2px solid #094875;
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 1;
+  padding: 0.5rem;
+  background: #fff;
+}
+
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
+}
+
+main {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 2rem 1.5rem;
+}
+
+h1 {
+  margin-bottom: 0.5rem;
+  font-size: 2rem;
+  font-weight: 700;
+}

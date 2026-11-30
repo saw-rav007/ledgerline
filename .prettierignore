@@ -1,0 +1,6 @@
+drizzle/
+package-lock.json
+fixtures/
+.next/
+coverage/
+proof/
