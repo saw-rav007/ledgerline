@@ -1,4 +1,4 @@
-export const PAGE_SIZE = 100;
+export const PAGE_SIZE = 25;
 export const PAGE_LIMIT = PAGE_SIZE + 1;
 
 export function pageOffset(page: number) {

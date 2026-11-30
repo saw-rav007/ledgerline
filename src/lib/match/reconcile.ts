@@ -3,7 +3,7 @@
  * exception queue, in ONE transaction with one audit event. Idempotent: running it twice
  * changes nothing the second time (idempotency keys + sticky matches + keyed exceptions).
  */
-import { asc, eq, inArray } from 'drizzle-orm';
+import { asc, eq, inArray, sql } from 'drizzle-orm';
 import { appendAudit } from '@/lib/audit/store';
 import {
   bankLines,
@@ -252,6 +252,10 @@ export async function reconcile(db: Db, opts: { actor?: string } = {}): Promise<
     const sync = await syncExceptions(tx, drafts, resolvedBy);
     const byType: Record<string, number> = {};
     for (const d of drafts) byType[d.type] = (byType[d.type] ?? 0) + 1;
+
+    // PGlite never runs autovacuum; without fresh statistics the planner picks poor plans for
+    // the dashboard aggregates. Postgres on Neon autovacuums, where this is a cheap no-op.
+    if (posted.inserted > 0) await tx.execute(sql`analyze`);
 
     const tb = await trialBalance(tx);
     const summary: ReconcileSummary = {
