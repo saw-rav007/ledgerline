@@ -57,6 +57,18 @@ export async function getDb() {
   return dbState.ledgerlinePGlite;
 }
 
+const testState = globalThis as typeof globalThis & { ledgerlineTemplate?: Promise<PGlite> };
+
+/**
+ * Fresh in-memory database for tests. Migrations run once per worker on a template instance,
+ * then each call gets a fast clone of it.
+ */
 export async function createTestDb() {
-  return initializePGlite(new PGlite());
+  testState.ledgerlineTemplate ??= (async () => {
+    const template = new PGlite();
+    await initializePGlite(template);
+    return template;
+  })();
+  const clone = (await (await testState.ledgerlineTemplate).clone()) as PGlite;
+  return drizzlePGlite(clone, { schema });
 }
