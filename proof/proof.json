@@ -2,7 +2,7 @@
   "showcase": "ledgerline",
   "version": 1,
   "generatedAt": "2026-11-30T13:41:07.011Z",
-  "commit": "ef0602b",
+  "commit": "622e449",
   "environment": {
     "node": "v22.14.0",
     "os": "Windows_NT 10.0.26300 x64",
