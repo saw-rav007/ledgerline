@@ -15,7 +15,8 @@
     "seed:db": "node --import tsx scripts/seed-db.mjs",
     "proof": "node ../_tools/heavy-lock.mjs -- node scripts/proof.mjs",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate"
+    "db:migrate": "drizzle-kit migrate",
+    "db:grants": "node scripts/apply-sql.mjs deploy/demo-grants.sql"
   },
   "dependencies": {
     "@electric-sql/pglite": "0.6.1",

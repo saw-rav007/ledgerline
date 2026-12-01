@@ -129,3 +129,11 @@ transaction. A failed reset rolls back.
 - **Anchor the audit trail for a real deployment** (untested on real Netlify/Neon). Schedule
   verification and export the latest sequence and hash to storage outside the database.
   Compare against the last exported anchor when investigating a broken chain.
+
+## Automated provisioning (untested on real Neon/Netlify)
+
+`deploy/provision.json` describes the Neon project, roles, env vars and setup commands for the
+studio's provisioning tool. Setup runs `db:migrate`, then `db:grants` (`deploy/demo-grants.sql`:
+the least-privilege app role for the **disposable demo** database, which keeps `demo_reset()` and the
+tamper function) and `seed:db`. The unit test `src/lib/roles-grants.test.ts` shows the app role can
+run the full nightly reset and cannot delete ledger rows.

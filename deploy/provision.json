@@ -1,0 +1,29 @@
+{
+  "name": "ledgerline",
+  "repo": "saw-rav007/ledgerline",
+  "branch": "master",
+  "netlifySite": "shipwright-ledgerline",
+  "neon": {
+    "region": "aws-us-east-2",
+    "database": "ledgerline",
+    "roles": [
+      { "name": "ledgerline_owner", "kind": "owner" },
+      { "name": "ledgerline_app", "kind": "app" }
+    ]
+  },
+  "env": [
+    { "key": "DEMO_MODE", "value": "1" },
+    { "key": "DATABASE_URL", "from": "neon:ledgerline_app:pooled" },
+    { "key": "DEMO_RESET_TOKEN", "from": "random:hex:32" }
+  ],
+  "setup": [
+    { "run": "npm run db:migrate", "env": { "DATABASE_URL": "neon:ledgerline_owner:direct" } },
+    { "run": "npm run db:grants", "env": { "DATABASE_URL": "neon:ledgerline_owner:direct" } },
+    {
+      "run": "npm run seed:db",
+      "env": { "DATABASE_URL": "neon:ledgerline_owner:direct", "DEMO_MODE": "1" }
+    }
+  ],
+  "smoke": ["/", "/dashboard", "/exceptions", "/ledger", "/audit"],
+  "toolbar": "off"
+}
