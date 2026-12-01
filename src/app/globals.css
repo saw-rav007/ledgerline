@@ -277,3 +277,91 @@ button:disabled {
   background: #faecea;
   color: #8f2421;
 }
+
+/* Phones: the nav is one horizontally scrolling row instead of wrapping to several lines. */
+@media (max-width: 640px) {
+  header nav ul {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    padding-bottom: 0.25rem;
+  }
+  header nav li {
+    flex: none;
+  }
+
+  /* Tables become stacked cards: one "label: value" line per cell, no sideways scrolling. */
+  .table-region {
+    overflow-x: visible;
+    border: 0;
+    background: transparent;
+  }
+  .table-region table,
+  .table-region tbody,
+  .table-region tfoot,
+  .table-region tr,
+  .table-region td {
+    display: block;
+    width: auto;
+  }
+  .table-region caption {
+    display: block;
+    padding: 0 0 0.5rem;
+    background: transparent;
+  }
+  .table-region thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .table-region tbody tr,
+  .table-region tfoot tr {
+    margin-bottom: 0.75rem;
+    border: 1px solid #bdcbd5;
+    border-radius: 0.5rem;
+    background: #fff;
+    padding: 0.25rem 0;
+  }
+  .table-region tbody tr:nth-child(even) {
+    background: #fff;
+  }
+  .table-region td {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: space-between;
+    border-top: 0;
+    padding: 0.3rem 0.8rem;
+    text-align: right;
+    min-width: 0;
+  }
+  .table-region td::before {
+    content: attr(data-label);
+    flex: none;
+    max-width: 40%;
+    font-weight: 700;
+    text-align: left;
+  }
+  .table-region td.empty-cell::before {
+    content: none;
+  }
+  .table-region td > *,
+  .table-region .postings,
+  .table-region .compact-list {
+    min-width: 0;
+    text-align: right;
+  }
+  .table-region td.numeric {
+    white-space: normal;
+  }
+  .table-region td form,
+  .table-region td .resolution {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .table-region button {
+    white-space: normal;
+    max-width: 100%;
+  }
+}

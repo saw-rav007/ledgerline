@@ -37,13 +37,15 @@ export function Table<T>({
         <tbody>
           {rows.length === 0 ? (
             <tr>
-              <td colSpan={columns.length}>{empty}</td>
+              <td colSpan={columns.length} className="empty-cell">
+                {empty}
+              </td>
             </tr>
           ) : (
             rows.map((row) => (
               <tr key={rowKey(row)}>
                 {columns.map(({ label, render, numeric }) => (
-                  <td key={label} className={numeric ? 'numeric' : undefined}>
+                  <td key={label} data-label={label} className={numeric ? 'numeric' : undefined}>
                     {render(row)}
                   </td>
                 ))}
